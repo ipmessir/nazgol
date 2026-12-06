@@ -1,26 +1,15 @@
-/* سرویس‌ورکر ساده: کار کردن آفلاین و نصب‌شدن به‌صورت اپ */
-const C = 'nazgol-v2';
-const FILES = ['./', 'index.html', 'manifest.webmanifest', 'icon-192.png', 'icon-512.png', 'apple-touch-icon.png'];
-
-self.addEventListener('install', e => {
-  e.waitUntil(caches.open(C).then(c => c.addAll(FILES)).then(() => self.skipWaiting()));
-});
-self.addEventListener('activate', e => {
-  e.waitUntil(
-    caches.keys().then(ks => Promise.all(ks.filter(k => k !== C).map(k => caches.delete(k)))).then(() => self.clients.claim())
-  );
-});
-self.addEventListener('fetch', e => {
-  if (e.request.method !== 'GET') return;
-  e.respondWith(
-    fetch(e.request)
-      .then(r => {
-        if (r && r.ok && new URL(e.request.url).origin === location.origin) {
-          const copy = r.clone();
-          caches.open(C).then(c => c.put(e.request, copy));
-        }
-        return r;
-      })
-      .catch(() => caches.match(e.request).then(r => r || caches.match('index.html')))
-  );
+/* سرویس‌ورکر: آفلاین‌شدن + کش فونت (اول از کش، بعد به‌روزرسانی در پس‌زمینه) */
+const C='nazgol-v3';
+const FILES=['./','index.html','manifest.webmanifest','themes.css','base.css','components.css',
+'state.js','date.js','engine.js','actions.js','tips.js','content.js',
+'kit.js','home.js','calendar.js','stats.js','settings.js','sheets.js','onboarding.js','app.js',
+'icon-192.png','icon-512.png','apple-touch-icon.png'];
+self.addEventListener('install',e=>e.waitUntil(caches.open(C).then(c=>c.addAll(FILES)).then(()=>self.skipWaiting())));
+self.addEventListener('activate',e=>e.waitUntil(caches.keys().then(ks=>Promise.all(ks.filter(k=>k!==C).map(k=>caches.delete(k)))).then(()=>self.clients.claim())));
+self.addEventListener('fetch',e=>{
+  if(e.request.method!=='GET')return;
+  e.respondWith(caches.match(e.request).then(hit=>{
+    const net=fetch(e.request).then(r=>{if(r&&(r.ok||r.type==='opaque')){const cp=r.clone();caches.open(C).then(c=>c.put(e.request,cp))}return r}).catch(()=>hit||caches.match('index.html'));
+    return hit||net;
+  }));
 });

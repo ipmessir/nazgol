@@ -26,4 +26,4 @@ with socketserver.TCPServer(("", PORT), Handler) as httpd:
         webbrowser.open(url)
         httpd.serve_forever()
     except KeyboardInterrupt:
-        print("\nبای 🌸")
+        print("\nبای")
