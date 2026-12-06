@@ -2,10 +2,17 @@
 <html lang="fa" dir="rtl" data-theme="pastel" data-mode="light">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,viewport-fit=cover">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="نازگل">
+<meta name="format-detection" content="telephone=no">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<link rel="icon" type="image/png" sizes="192x192" href="icon-192.png">
 <title>نازگل | تقویم دوره‌ها</title>
 <meta name="theme-color" content="#fff3f8">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ctext y='.9em' font-size='90'%3E🌸%3C/text%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@300;400;600;800&display=swap" rel="stylesheet">
 <style>
@@ -21,7 +28,11 @@ html[data-theme=navy][data-mode=dark]{--bg:#121733;--bg2:#1d2554;--card:#222c5fd
 
 /* ============ پایه ============ */
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
-html,body{margin:0}
+html,body{margin:0;-webkit-text-size-adjust:100%;text-size-adjust:100%}
+html{touch-action:manipulation;overscroll-behavior-y:none}
+body{-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}
+input,textarea,select{-webkit-user-select:text;user-select:text;-webkit-appearance:none;appearance:none;font-size:16px}
+select{background-image:none;text-align:center;text-align-last:center}
 body{font-family:'Vazirmatn',Tahoma,sans-serif;color:var(--text);background:linear-gradient(160deg,var(--bg),var(--bg2)) fixed;min-height:100vh;min-height:100dvh;overflow-x:hidden;transition:background .6s,color .4s;line-height:1.7}
 .tt *{transition:background-color .5s,color .5s,border-color .5s,fill .5s,stroke .5s!important}
 button{font:inherit;color:inherit;border:0;background:none;cursor:pointer;padding:0}
@@ -40,7 +51,7 @@ h1,h2,h3{margin:.2em 0}
 @keyframes sway{from{transform:translateX(-26px) rotate(-20deg)}to{transform:translateX(26px) rotate(20deg)}}
 
 /* ============ چیدمان ============ */
-#app{position:relative;z-index:1;max-width:640px;margin:0 auto;padding:calc(env(safe-area-inset-top) + 14px) 16px 120px}
+#app{position:relative;z-index:1;max-width:520px;margin:0 auto;padding:calc(env(safe-area-inset-top) + 14px) 16px calc(env(safe-area-inset-bottom) + 110px)}
 header{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:14px;animation:fadeUp .6s both}
 .hello b{display:block;font-size:1.3rem;font-weight:800}
 .hello b i{font-style:normal;display:inline-block;animation:wiggle 2.4s ease-in-out infinite;transform-origin:70% 70%}
@@ -54,7 +65,7 @@ header{display:flex;align-items:center;justify-content:space-between;gap:10px;ma
 @keyframes wiggle{0%,60%,100%{transform:rotate(0)}70%{transform:rotate(18deg)}80%{transform:rotate(-12deg)}90%{transform:rotate(14deg)}}
 
 /* دکمه‌ها */
-.btn{position:relative;overflow:hidden;display:inline-flex;align-items:center;justify-content:center;gap:6px;background:linear-gradient(135deg,var(--pri),var(--pri2));color:var(--onpri);border-radius:20px;padding:12px 20px;font-weight:600;box-shadow:0 8px 18px color-mix(in srgb,var(--pri) 35%,transparent);transition:transform .15s,filter .2s}
+.btn{position:relative;overflow:hidden;display:inline-flex;align-items:center;justify-content:center;gap:6px;background:linear-gradient(135deg,var(--pri),var(--pri2));color:var(--onpri);border-radius:20px;padding:12px 14px;font-size:.95rem;white-space:nowrap;font-weight:600;box-shadow:0 8px 18px color-mix(in srgb,var(--pri) 35%,transparent);transition:transform .15s,filter .2s}
 .btn:hover{filter:brightness(1.06);transform:translateY(-2px)}.btn:active{transform:scale(.94)}
 .btn.ghost{background:var(--card);color:var(--text);border:1.5px solid var(--line);box-shadow:none}
 .btn.danger{background:linear-gradient(135deg,#e5566f,#f58aa0);color:#fff}
@@ -67,7 +78,7 @@ header{display:flex;align-items:center;justify-content:space-between;gap:10px;ma
 .chips{margin:4px -3px}
 
 /* نوار پایین */
-nav{position:fixed;bottom:calc(env(safe-area-inset-bottom) + 12px);left:50%;transform:translateX(-50%);width:calc(100% - 24px);max-width:616px;z-index:5;display:flex;background:var(--card);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border:1.5px solid var(--line);border-radius:28px;box-shadow:var(--shadow);padding:6px;animation:slideUp .7s .2s both}
+nav{position:fixed;bottom:calc(env(safe-area-inset-bottom) + 12px);left:50%;transform:translateX(-50%);width:calc(100% - 24px);max-width:496px;z-index:5;display:flex;background:var(--card);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border:1.5px solid var(--line);border-radius:28px;box-shadow:var(--shadow);padding:6px;animation:slideUp .7s .2s both}
 nav .ind{position:absolute;top:6px;bottom:6px;inset-inline-start:6px;width:calc((100% - 12px)/4);border-radius:22px;background:linear-gradient(135deg,var(--pri),var(--pri2));transition:transform .45s cubic-bezier(.5,1.6,.5,1);transform:translateX(calc(var(--idx,0)*-100%))}
 nav button{position:relative;flex:1;padding:8px 0;display:flex;flex-direction:column;align-items:center;font-size:.72rem;border-radius:22px;transition:color .3s;color:var(--muted)}
 nav button b{font-size:1.35rem;line-height:1.2;transition:transform .35s cubic-bezier(.5,1.8,.5,1)}
@@ -150,7 +161,7 @@ nav button.on{color:var(--onpri)}nav button.on b{transform:translateY(-2px) scal
 /* شیت */
 #sheet{position:fixed;inset:0;z-index:20;display:none;align-items:flex-end;justify-content:center;background:#0006;backdrop-filter:blur(3px)}
 #sheet.open{display:flex;animation:fadeIn .25s both}
-#sheet .box{position:relative;width:100%;max-width:640px;max-height:90vh;overflow:auto;background:var(--bg);border-radius:32px 32px 0 0;padding:22px 18px calc(22px + env(safe-area-inset-bottom));animation:sheetUp .45s cubic-bezier(.2,1.2,.4,1) both;border:1.5px solid var(--line)}
+#sheet .box{position:relative;width:100%;max-width:520px;max-height:90vh;overflow:auto;background:var(--bg);border-radius:32px 32px 0 0;padding:22px 18px calc(22px + env(safe-area-inset-bottom));animation:sheetUp .45s cubic-bezier(.2,1.2,.4,1) both;border:1.5px solid var(--line)}
 #sheet.closing .box{animation:sheetDown .25s both}
 #sheet .x{position:absolute;top:14px;inset-inline-end:14px;width:34px;height:34px;border-radius:50%;background:var(--card);border:1.5px solid var(--line)}
 .grab{width:46px;height:5px;border-radius:9px;background:var(--line);margin:-8px auto 12px}
@@ -175,8 +186,8 @@ nav button.on{color:var(--onpri)}nav button.on b{transform:translateY(-2px) scal
 @keyframes burst{0%{transform:translate(0,0) scale(.3) rotate(0);opacity:1}100%{transform:translate(var(--dx),var(--dy)) scale(1.2) rotate(var(--r));opacity:0}}
 .spark{position:fixed;z-index:50;pointer-events:none;font-size:1rem;animation:spark .8s ease-out forwards}
 @keyframes spark{from{transform:translateY(0) scale(.5);opacity:1}to{transform:translateY(-34px) scale(1.2);opacity:0}}
-#toast{position:fixed;top:calc(env(safe-area-inset-top) + 16px);left:50%;transform:translate(-50%,-140%);z-index:60;background:var(--pri);color:var(--onpri);padding:10px 20px;border-radius:999px;font-weight:600;box-shadow:var(--shadow);transition:transform .5s cubic-bezier(.3,1.6,.5,1);max-width:90vw;text-align:center}
-#toast.show{transform:translate(-50%,0)}
+#toast{position:fixed;top:calc(env(safe-area-inset-top) + 16px);left:50%;transform:translate(-50%,-200%);opacity:0;visibility:hidden;z-index:60;background:var(--pri);color:var(--onpri);padding:10px 20px;border-radius:999px;font-weight:600;box-shadow:var(--shadow);transition:transform .5s cubic-bezier(.3,1.6,.5,1),opacity .3s,visibility .5s;max-width:90vw;text-align:center}
+#toast.show{transform:translate(-50%,0);opacity:1;visibility:visible}
 @media (prefers-reduced-motion:reduce){*{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}.fl{display:none}}
 </style>
 </head>
@@ -442,7 +453,7 @@ function renderCal(){
   const gs=parts(first,other),ge=parts(first+len-1,other);
   const sub=MN(other)[gs[1]-1]+(gs[1]!==ge[1]?' / '+MN(other)[ge[1]-1]:'')+' '+fa(gs[0]);
   el.innerHTML=`<div class="card" style="--i:0">
-    <div class="calhead"><button class="ibtn" data-act="calNext" aria-label="ماه بعد">›</button><div class="center"><h3>${MN(S.cal)[m-1]} ${fa(y)}</h3><span class="muted small">${sub}</span></div><button class="ibtn" data-act="calPrev" aria-label="ماه قبل">‹</button></div>
+    <div class="calhead"><button class="ibtn" data-act="calPrev" aria-label="ماه قبل">›</button><div class="center"><h3>${MN(S.cal)[m-1]} ${fa(y)}</h3><span class="muted small">${sub}</span></div><button class="ibtn" data-act="calNext" aria-label="ماه بعد">‹</button></div>
     <div class="cgrid" style="margin-bottom:6px">${WD.map(w=>`<div class="wd">${w}</div>`).join('')}</div>
     <div class="cgrid ${dirAnim}">${cells}</div>
     <div class="legend"><span><span class="dot" style="background:var(--period)"></span>پریود</span><span><span class="dot" style="background:var(--fertile)"></span>باروری</span><span><span class="dot" style="background:var(--ovul)"></span>تخمک‌گذاری</span><span><span class="dot" style="background:var(--pms)"></span>PMS</span><span>⭕ خط‌چین = پیش‌بینی</span></div>
@@ -584,8 +595,8 @@ const ACT={
   endToday:()=>{endAt(todayN);render()},
   day:t=>openDay(+t.dataset.n),
   addPast:()=>openAddPast(),
-  calPrev:()=>{cv.m===1?(cv.y--,cv.m=12):cv.m--;dirAnim='slideR';renderCal()},
-  calNext:()=>{cv.m===12?(cv.y++,cv.m=1):cv.m++;dirAnim='slideL';renderCal()},
+  calPrev:()=>{cv.m===1?(cv.y--,cv.m=12):cv.m--;dirAnim='slideL';renderCal()},
+  calNext:()=>{cv.m===12?(cv.y++,cv.m=1):cv.m++;dirAnim='slideR';renderCal()},
   calToday:()=>{const p=parts(todayN,S.cal);cv={y:p[0],m:p[1]};renderCal()},
   tip:()=>{const a=TIPS[window._ph||'none'],e=$('#tip');e.style.animation='none';void e.offsetWidth;e.style.animation='';e.textContent=a[Math.floor(Math.random()*a.length)]},
   stepup:t=>step(t,1),stepdn:t=>step(t,-1),
@@ -611,7 +622,8 @@ document.addEventListener('pointerdown',e=>{
   if(e.target.closest('input,textarea,select'))return;
   const s=document.createElement('span');s.className='spark';s.textContent=EM[S.theme][Math.floor(Math.random()*6)];s.style.cssText=`left:${e.clientX-8}px;top:${e.clientY-8}px`;document.body.appendChild(s);setTimeout(()=>s.remove(),850);
 });
-$('#imp').addEventListener('change',e=>{
+document.addEventListener('change',e=>{
+  if(!e.target||e.target.id!=='imp')return;
   const f=e.target.files[0];if(!f)return;const r=new FileReader();
   r.onload=()=>{try{const d=JSON.parse(r.result);if(!Array.isArray(d.periods))throw 0;S=Object.assign(defaults(),d);save();applyTheme(true);header();render();toast('بازگردانی شد 💾')}catch(x){toast('فایل معتبر نیست')}};
   r.readAsText(f);e.target.value='';
@@ -623,6 +635,7 @@ document.addEventListener('visibilitychange',()=>{
 });
 
 /* ---------- شروع ---------- */
+if('serviceWorker' in navigator&&/^https?:/.test(location.protocol))addEventListener('load',()=>navigator.serviceWorker.register('sw.js').catch(()=>{}));
 load();applyTheme(false);
 if(!S.name)showWelcome();
 else{$('#app').hidden=false;header();setTab('home');if(S.pin)showLock()}
