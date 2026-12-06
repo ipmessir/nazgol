@@ -13,13 +13,13 @@ const LEG=[['period','پریود'],['fertile','باروری'],['ovul','تخمک�
 function renderHome(){
   const a=analyze(),ph=phase(a),el=$('#tab-home');let h='';
   if(ph.k==='none'){
-    h=`<div class="card center"><div class="badge">${ic('flower',34)}</div><h2>بیا شروع کنیم</h2><p class="muted">تاریخ شروع آخرین پریودت رو ثبت کن تا پیش‌بینی‌ها ساخته بشن.</p><button class="btn block" data-act="addPast">${ic('plus')}ثبت آخرین پریود</button></div>`;
+    h=`<div class="card center"><div class="mark"><img src="logo.svg" alt=""></div><h2>بیا شروع کنیم</h2><p class="muted">تاریخ شروع آخرین پریودت رو ثبت کن تا پیش‌بینی‌ها ساخته بشن.</p><button class="btn block" data-act="addPast">${ic('plus')}ثبت آخرین پریود</button></div>`;
   }else{
     const P=PH[ph.k],late=ph.k==='late',inP=ph.k==='period',toNext=a.next-todayN;
     const big=inP?[fa(ph.day),'روز پریود']:late?(todayN===a.next?['امروز','موعد پریودته']:[fa(todayN-a.next),'روز تأخیر']):[fa(toNext),'روز تا پریود بعدی'];
     const openP=S.periods.find(p=>!p.end&&inPeriod(todayN,a)===p);
     const ovN=upc(a.next-S.luteal,a.cycle),pmsN=upc(a.next-S.pms,a.cycle);
-    h=`<div class="card center">
+    h=`<div class="card ring center">
       <div class="ringwrap">${ring(a)}<div class="ringc"><b class="big">${big[0]}</b><span>${big[1]}</span></div></div>
       <div style="margin-top:12px"><span class="pill" style="--pc:var(${PC[ph.k]})">${ic(P.i,16)}${P.t}${inP?'':' · روز '+fa(ph.day)+' چرخه'}</span></div>
       <div class="legend">${LEG.map(([k,t])=>`<span><span class="dot" style="background:var(${PC[k]})"></span>${t}</span>`).join('')}<span><span class="dot" style="background:#fff;border:3px solid var(--pri);width:12px;height:12px;box-sizing:border-box"></span>امروز</span></div>

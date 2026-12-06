@@ -32,6 +32,8 @@ const ACT={
   saveName:()=>{const v=$('#nm').value.trim();if(!v){toast('اسم خالیه');return}S.name=v;save();header();toast('ذخیره شد')},
   delP:async t=>{if(await ask('این پریود حذف بشه؟')){S.periods=S.periods.filter(p=>p.start!==t.dataset.s);save();toast('حذف شد');render()}},
   setPin:openPin,
+  shareMake:openShareMake,shareOpen:openShareOpen,
+  mateDrop:async()=>{if(await ask('این اشتراک حذف بشه؟')){clearMate();toast('حذف شد');renderSet()}},
   rmPin:async()=>{if(await ask('قفل برداشته بشه؟')){S.pin='';save();render()}},
   export:()=>{const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([JSON.stringify(S,null,1)],{type:'application/json'}));a.download='nazgol-backup.json';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),2000)},
   import:()=>$('#imp').click(),

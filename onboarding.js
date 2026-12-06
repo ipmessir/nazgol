@@ -1,7 +1,7 @@
 /* خوش‌آمدگویی */
 function showWelcome(){
   const w=$('#welcome');w.hidden=false;
-  w.innerHTML=`<div class="wl"><div class="card"><div class="badge">${ic('flower',34)}</div><h1>سلام، به نازگل خوش اومدی</h1><p class="muted">اسمت چیه؟</p>
+  w.innerHTML=`<div class="wl"><div class="card"><div class="mark" style="width:72px"><img src="logo.svg" alt=""></div><h1>سلام، به نازگل خوش اومدی</h1><p class="muted">اسمت چیه؟</p>
     <input id="wn" maxlength="20" placeholder="اسمتو بنویس..." autocomplete="off">
     <p class="muted small" style="margin:6px 0 0">تم مورد علاقه‌ت:</p>
     <div class="wthemes">${Object.entries(THEMES).map(([k,t])=>`<button class="${S.theme===k?'on':''}" style="background:${t.c[0]}" data-act="wTheme" data-k="${k}" aria-label="${t.n}"></button>`).join('')}</div>

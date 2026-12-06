@@ -39,6 +39,30 @@ function openPin(){
   openSheet(`<h2>قفل ۴ رقمی</h2><p class="muted small">یه رمز ۴ رقمی انتخاب کن و یادت بمونه.</p><input id="pin" type="password" inputmode="numeric" maxlength="4" placeholder="••••" style="text-align:center;letter-spacing:.6em;font-size:1.4rem"><button class="btn block sheetbtn" id="pinOk">ذخیره</button>`);
   $('#pinOk').onclick=()=>{const v=$('#pin').value;if(!/^\d{4}$/.test(v)){toast('دقیقاً ۴ رقم');return}S.pin=hash(v);save();closeSheet();toast('قفل فعال شد');render()};
 }
+function openShareMake(){
+  openSheet(`<h2>${ic('share',20)}ساخت کد اشتراک</h2><p class="muted small">یه رمز ۴ رقمی بذار، بعد کد رو همراه همین رمز، خودت برای همون یه نفر بفرست. تا رمز رو ندونه چیزی نمی‌بینه.</p>
+    <input id="spin" type="password" inputmode="numeric" maxlength="4" placeholder="رمز ۴ رقمی" style="text-align:center;letter-spacing:.6em;font-size:1.3rem">
+    <button class="btn block sheetbtn" id="spGo">${ic('share',17)}ساخت کد</button><div id="spOut"></div>`);
+  $('#spGo').onclick=()=>{
+    const v=$('#spin').value;if(!/^\d{4}$/.test(v)){toast('دقیقاً ۴ رقم');return}
+    const code=makeShareCode(v);
+    $('#spOut').innerHTML=`<div class="card" style="margin-top:12px;word-break:break-all;font-family:monospace;font-size:.92rem">${code}</div>
+      <div class="row sheetbtn"><button class="btn ghost" id="spCopy">${ic('copy',16)}کپی کد</button></div>
+      <p class="muted small" style="margin-top:8px">این کد لحظه‌ای این صفحه ساخته شده و یه عکس از الانِ داده‌هاته؛ هر وقت چیزی عوض شد، برای به‌روز شدن باید دوباره کد تازه بسازی و بفرستی.</p>`;
+    $('#spCopy').onclick=()=>{navigator.clipboard&&navigator.clipboard.writeText(code).then(()=>toast('کپی شد')).catch(()=>toast('کپی نشد'))};
+  };
+}
+function openShareOpen(){
+  openSheet(`<h2>${ic('eye',20)}دیدن کد یه نفر دیگه</h2><p class="muted small">کدی که برات فرستاده رو اینجا بچسبون و رمزش رو بزن.</p>
+    <textarea id="socode" placeholder="کد رو اینجا بچسبون" style="min-height:70px;font-family:monospace;direction:ltr;text-align:left"></textarea>
+    <input id="sopin" type="password" inputmode="numeric" maxlength="4" placeholder="رمز ۴ رقمی" style="text-align:center;letter-spacing:.6em;font-size:1.3rem;margin-top:8px">
+    <button class="btn block sheetbtn" id="soGo">${ic('check',17)}باز کردن</button>`);
+  $('#soGo').onclick=()=>{
+    const obj=readShareCode($('#socode').value,$('#sopin').value);
+    if(!obj){toast('کد یا رمز درست نیست');return}
+    saveMate(obj);closeSheet();toast('اضافه شد');renderSet();
+  };
+}
 function showLock(){
   const l=$('#lock');l.hidden=false;
   l.innerHTML=`<div class="wl"><div class="card"><div class="badge">${ic('lock',30)}</div><h2>سلام ${S.name}</h2><p class="muted">رمزت رو وارد کن</p><input id="lp" type="password" inputmode="numeric" maxlength="4" placeholder="••••" style="letter-spacing:.6em"><button class="btn block" id="lo">ورود</button></div></div>`;

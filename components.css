@@ -5,10 +5,13 @@ header{display:flex;align-items:center;justify-content:space-between;gap:10px;ma
 .hbtns{display:flex;gap:8px}
 .ibtn{width:42px;height:42px;border-radius:50%;display:grid;place-items:center;background:var(--card);border:1px solid var(--line);color:var(--text);flex:none}
 .ibtn:active,.btn:active,.chip:active,.day:active{transform:scale(.93)}
-.card{background:var(--card);border:1px solid var(--line);border-radius:26px;padding:16px;box-shadow:var(--shadow);margin-bottom:12px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:22px;padding:16px;box-shadow:var(--shadow);margin-bottom:12px}
+.card.ring{border-radius:30px}
 .tab{display:none}.tab.active{display:block;animation:tabIn .18s both}
 @keyframes tabIn{from{opacity:0;transform:translateY(6px)}}
 .badge{width:68px;height:68px;border-radius:50%;margin:0 auto 8px;display:grid;place-items:center;color:var(--onpri);background:linear-gradient(135deg,var(--pri),var(--pri2))}
+.mark{width:56px;margin:0 auto 10px;display:block}
+.mark img{width:100%;display:block;filter:drop-shadow(0 6px 14px color-mix(in srgb,var(--pri) 35%,transparent))}
 /* دکمه */
 .btn{display:inline-flex;align-items:center;justify-content:center;gap:7px;background:linear-gradient(135deg,var(--pri),var(--pri2));color:var(--onpri);border-radius:18px;padding:11px 14px;font-size:.93rem;font-weight:600;white-space:nowrap;transition:transform .12s}
 .btn.ghost{background:var(--card);color:var(--text);border:1px solid var(--line)}
