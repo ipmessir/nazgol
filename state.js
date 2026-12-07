@@ -2,7 +2,7 @@ const $=(s,r=document)=>r.querySelector(s),$$=(s,r=document)=>[...r.querySelecto
 const FA='۰۱۲۳۴۵۶۷۸۹',fa=n=>String(n).replace(/\d/g,d=>FA[d]);
 const pad=n=>String(n).padStart(2,'0');
 const KEY='nazgol_v1';
-const defaults=()=>({name:'',theme:'pastel',mode:'auto',cal:'j',cycle:28,plen:5,luteal:14,pms:5,periods:[],logs:{},pin:''});
+const defaults=()=>({name:'',theme:'pastel',mode:'auto',cal:'j',cycle:28,plen:5,luteal:14,pms:5,periods:[],logs:{},pin:'',remind:false,remindAt:[23,55],notifiedDate:''});
 let S=defaults();
 function load(){try{const r=localStorage.getItem(KEY);if(r){S=Object.assign(defaults(),JSON.parse(r));migrate()}}catch(e){}}
 function save(){try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}}

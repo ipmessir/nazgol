@@ -3,9 +3,9 @@ function renderCal(){
   const A=analyze(),el=$('#tab-cal'),{y,m}=cv,other=S.cal==='j'?'g':'j';
   const first=fromParts(y,m,1,S.cal),len=mlen(y,m,S.cal),off=dow(first);let cells='<div></div>'.repeat(off);
   for(let d=1;d<=len;d++){
-    const n=first+d-1,info=A.map.get(n),c=['day'];
+    const n=first+d-1,log=S.logs[toS(n)],info=log&&log.tag?{t:log.tag,pred:false}:A.map.get(n),c=['day'];
     if(info){c.push(info.t);if(info.pred)c.push('pred')}
-    if(n===todayN)c.push('today');if(S.logs[toS(n)])c.push('log');
+    if(n===todayN)c.push('today');if(log)c.push('log');
     cells+=`<button class="${c.join(' ')}" data-act="day" data-n="${n}">${fa(d)}<small>${fa(parts(n,other)[2])}</small></button>`;
   }
   const gs=parts(first,other),ge=parts(first+len-1,other);

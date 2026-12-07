@@ -1,4 +1,11 @@
 /* صفحه امروز */
+const _tipLast={};
+function pickTip(k){
+  const n=TIPS[k].length;if(n<2)return 0;
+  let i=Math.floor(Math.random()*n);
+  if(i===_tipLast[k])i=(i+1+Math.floor(Math.random()*(n-1)))%n;
+  _tipLast[k]=i;return i;
+}
 function arcP(r,a0,a1){const p=d=>{const a=d*Math.PI/180;return [110+r*Math.cos(a),110+r*Math.sin(a)]},s=p(a0),e=p(a1);return `M${s[0].toFixed(1)} ${s[1].toFixed(1)}A${r} ${r} 0 ${a1-a0>180?1:0} 1 ${e[0].toFixed(1)} ${e[1].toFixed(1)}`}
 function ring(a){
   const C=a.cycle,o=C-S.luteal,runs=[];
@@ -33,7 +40,8 @@ function renderHome(){
         <div class="info"><small><span class="dot" style="background:var(--pms)"></span>شروع PMS</small><b>${fmt(pmsN)}</b></div></div></div>`;
   }
   const tips=TIPS[ph.k];window._ph=ph.k;
-  h+=`<div class="card"><div class="tipbox"><div class="tip" id="tip">${tips[Math.floor(Math.random()*tips.length)]}</div><button class="ibtn s" data-act="tip" aria-label="نکته بعدی">${ic('refresh')}</button></div></div>
+  const ti=pickTip(ph.k);
+  h+=`<div class="card"><div class="tipbox" id="tipbox"><div class="tip" id="tip">${tips[ti]}</div><button class="ibtn s" data-act="tip" aria-label="یه نکته‌ی دیگه">${diceSvg(ti%6+1,22)}</button></div></div>
   <p class="muted small center" style="padding:0 10px">پیش‌بینی‌ها تقریبی‌ان و جای نظر پزشک رو نمی‌گیرن و برای پیشگیری از بارداری قابل اتکا نیستن.</p>`;
   el.innerHTML=h;
 }

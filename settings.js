@@ -17,6 +17,10 @@ function renderSet(){
     <p class="muted small">وقتی دو یا چند پریود ثبت کنی، میانگین واقعی خودت جایگزین می‌شه.</p>
     <div class="setrow"><span>طول چرخه</span>${stepper('cycle',20,45)}</div><div class="setrow"><span>طول پریود</span>${stepper('plen',2,10)}</div>
     <div class="setrow"><span>فاز لوتئال</span>${stepper('luteal',10,16)}</div><div class="setrow"><span>روزهای PMS</span>${stepper('pms',2,10)}</div></div>
+  <div class="card"><h3>${ic('bell',18)}یادآوری روزانه</h3>
+    <p class="muted small">ساعت ۲۳:۵۵ هر روز، اگه هنوز حالتو ثبت نکرده باشی، هم تو خود برنامه و هم (در صورت اجازه) با اعلان گوشی یادت می‌ندازه.</p>
+    <div class="setrow"><span>یادآوری ساعت ۲۳:۵۵</span><button class="btn ${S.remind?'':'ghost'}" data-act="remindToggle">${ic(S.remind?'check':'bell',16)}${S.remind?'فعاله':'غیرفعاله'}</button></div>
+    ${S.remind&&'Notification' in window&&Notification.permission==='denied'?'<p class="muted small">اعلان گوشی رو قبلاً رد کرده‌ای؛ از تنظیمات مرورگر/آیفون باید دوباره اجازه بدی.</p>':''}</div>
   <div class="card"><h3>${ic('share',18)}اشتراک‌گذاری</h3>
     <p class="muted small">یه کد و رمز می‌سازی و خودت، فقط به هر کی خواستی، می‌دیش. بدون کد و رمز هیچ‌کس چیزی نمی‌بینه؛ لحظه‌به‌لحظه هم رد و بدل نمی‌شه، هر وقت خواستی کد تازه می‌سازی.</p>
     <div class="row"><button class="btn ghost" data-act="shareMake">${ic('share',17)}ساخت کد برای یه نفر</button><button class="btn ghost" data-act="shareOpen">${ic('eye',17)}دیدن کدی که برام فرستادن</button></div>

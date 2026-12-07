@@ -32,6 +32,7 @@ bolt:'M13 3 5 13h6l-1 8 8-10h-6z',
 share:'M7 10v8a1 1 0 0 0 1 1h8a1 1 0 0 0 1-1v-8M9 6l3-3 3 3M12 3v12',
 copy:'M8 8h10a1 1 0 0 1 1 1v10a1 1 0 0 1-1 1H8a1 1 0 0 1-1-1V9a1 1 0 0 1 1-1zM5 16H4a1 1 0 0 1-1-1V5a1 1 0 0 1 1-1h10a1 1 0 0 1 1 1v1',
 eye:'M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7-10-7-10-7z M12 15a3 3 0 1 0 0-6 3 3 0 0 0 0 6z',
+bell:'M6 10a6 6 0 1 1 12 0c0 4 1.5 5.5 2 6H4c.5-.5 2-2 2-6zM10 19a2 2 0 0 0 4 0',
 happy:FACE+'M9 10h.01M15 10h.01M8.5 14c1 2.2 6 2.2 7 0',
 calm:FACE+'M8 10.5q1-1.3 2 0M14 10.5q1-1.3 2 0M9 14.5c1.4 1.2 4.6 1.2 6 0',
 tired:FACE+'M8 10h2.5M13.5 10H16M10 15.5h4',
@@ -40,6 +41,10 @@ angry:FACE+'M8 9l3 1.5M16 9l-3 1.5M8.5 16.2c1-1.7 6-1.7 7 0',
 anxious:FACE+'M9 10h.01M15 10h.01M8.5 15.5q1.4-1.4 2.8 0t2.7 0'};
 ICON.love=ICON.heart;ICON.energy=ICON.bolt;
 const ic=(n,s=20)=>`<svg class="i" width="${s}" height="${s}" viewBox="0 0 24 24" aria-hidden="true"><path d="${ICON[n]}"/></svg>`;
+
+/* تاس اختصاصی: شکل تاس با همون تعداد خال خودش */
+const PIPS={1:[[12,12]],2:[[8,8],[16,16]],3:[[8,8],[12,12],[16,16]],4:[[8,8],[16,8],[8,16],[16,16]],5:[[8,8],[16,8],[12,12],[8,16],[16,16]],6:[[8,7.5],[16,7.5],[8,12],[16,12],[8,16.5],[16,16.5]]};
+const diceSvg=(n,s=22)=>`<svg class="i f dice" width="${s}" height="${s}" viewBox="0 0 24 24" aria-hidden="true"><rect x="2.5" y="2.5" width="19" height="19" rx="6" fill="none" stroke="currentColor" stroke-width="1.9"/>${PIPS[n].map(p=>`<circle cx="${p[0]}" cy="${p[1]}" r="1.7"/>`).join('')}</svg>`;
 
 const buzz=()=>{try{navigator.vibrate&&navigator.vibrate(8)}catch(e){}};
 let tt;function toast(m){const t=$('#toast');t.textContent=m;t.classList.add('show');clearTimeout(tt);tt=setTimeout(()=>t.classList.remove('show'),2200)}
