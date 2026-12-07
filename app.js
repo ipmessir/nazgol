@@ -36,13 +36,14 @@ const ACT={
   stepup:t=>step(t,1),stepdn:t=>step(t,-1),
   saveName:()=>{const v=$('#nm').value.trim();if(!v){toast('اسم خالیه');return}S.name=v;save();header();toast('ذخیره شد')},
   delP:async t=>{if(await ask('این پریود حذف بشه؟')){S.periods=S.periods.filter(p=>p.start!==t.dataset.s);save();toast('حذف شد');render()}},
-  setPin:openPin,
   shareMake:openShareMake,shareOpen:openShareOpen,
   mateDrop:async()=>{if(await ask('این اشتراک حذف بشه؟')){clearMate();toast('حذف شد');renderSet()}},
+  openMateCal:openMateCal,closeMate:closeMateCal,
+  mcPrev:()=>{mcv.m===1?(mcv.y--,mcv.m=12):mcv.m--;renderMateCal(loadMate())},
+  mcNext:()=>{mcv.m===12?(mcv.y++,mcv.m=1):mcv.m++;renderMateCal(loadMate())},
   remindToggle:()=>S.remind?disableRemind():enableRemind(),
   remindClose:()=>{_remindDismissed=toS(todayN);hideRemindCard()},
   remindMood:t=>{const ds=toS(todayN);S.logs[ds]=Object.assign({symptoms:[],flow:0,note:''},S.logs[ds],{mood:t.dataset.k});save();buzz();hideRemindCard();toast('ثبت شد');render()},
-  rmPin:async()=>{if(await ask('قفل برداشته بشه؟')){S.pin='';save();render()}},
   export:()=>{const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([JSON.stringify(S,null,1)],{type:'application/json'}));a.download='nazgol-backup.json';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),2000)},
   import:()=>$('#imp').click(),
   reset:async()=>{if(await ask('همه اطلاعات برای همیشه پاک بشه؟','آره، پاک کن')){try{localStorage.removeItem(KEY)}catch(e){}location.reload()}},
@@ -60,15 +61,14 @@ document.addEventListener('change',e=>{
 });
 mq&&mq.addEventListener&&mq.addEventListener('change',()=>{if(S.mode==='auto')applyTheme()});
 document.addEventListener('visibilitychange',()=>{
-  if(document.hidden){if(S.pin&&S.name&&$('#welcome').hidden)showLock()}
-  else{const t=calcToday();if(t!==todayN){todayN=t;if(!$('#app').hidden){header();render()}}checkRemind()}
+  if(!document.hidden){const t=calcToday();if(t!==todayN){todayN=t;if(!$('#app').hidden){header();render()}}checkRemind()}
 });
 if('serviceWorker' in navigator&&/^https?:/.test(location.protocol))addEventListener('load',()=>navigator.serviceWorker.register('sw.js').catch(()=>{}));
 /* شروع */
 load();applyTheme();
 $('#nav').innerHTML=[['home','home','امروز'],['cal','cal','تقویم']].map(([t,i,l])=>`<button data-act="tab" data-t="${t}" aria-label="${l}"><span class="ico">${ic(i,22)}</span>${l}</button>`).join('')
-  +`<button class="fab" data-act="quick" aria-label="ثبت سریع"><span class="ico">${ic('plus',26)}</span><span>ثبت</span></button>`
+  +`<button data-act="quick" aria-label="ثبت سریع"><span class="ico">${ic('plus',22)}</span>ثبت</button>`
   +[['stats','chart','آمار'],['set','sliders','تنظیمات']].map(([t,i,l])=>`<button data-act="tab" data-t="${t}" aria-label="${l}"><span class="ico">${ic(i,22)}</span>${l}</button>`).join('');
 $('#btnMode').innerHTML=ic(resolvedMode()==='dark'?'sun':'moon');$('#btnTheme').innerHTML=ic('palette');
-if(!S.name)showWelcome();else{$('#app').hidden=false;header();setTab('home');if(S.pin)showLock()}
+if(!S.name)showWelcome();else{$('#app').hidden=false;header();setTab('home')}
 checkRemind();

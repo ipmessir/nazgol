@@ -39,10 +39,6 @@ function openThemes(){
   openSheet(`<h2>انتخاب تم</h2><div class="themes">${Object.entries(THEMES).map(([k,t])=>`<button class="thm ${S.theme===k?'on':''}" data-act="pickTheme" data-k="${k}"><div class="sw">${t.c.map(c=>`<i style="background:${c}"></i>`).join('')}</div><b>${t.n}</b></button>`).join('')}</div>
   <div style="margin-top:14px">${modeSeg(true)}</div>`);
 }
-function openPin(){
-  openSheet(`<h2>قفل ۴ رقمی</h2><p class="muted small">یه رمز ۴ رقمی انتخاب کن و یادت بمونه.</p><input id="pin" type="password" dir="ltr" inputmode="numeric" maxlength="4" placeholder="••••" style="text-align:center;letter-spacing:.6em;font-size:1.4rem"><button class="btn block sheetbtn" id="pinOk">ذخیره</button>`);
-  $('#pinOk').onclick=()=>{const v=$('#pin').value;if(!/^\d{4}$/.test(v)){toast('دقیقاً ۴ رقم');return}S.pin=hash(v);save();closeSheet();toast('قفل فعال شد');render()};
-}
 function openShareMake(){
   openSheet(`<h2>${ic('share',20)}ساخت کد اشتراک</h2><p class="muted small">یه رمز ۴ رقمی بذار، بعد کد رو همراه همین رمز، خودت برای همون یه نفر بفرست. تا رمز رو ندونه چیزی نمی‌بینه.</p>
     <input id="spin" type="password" dir="ltr" inputmode="numeric" maxlength="4" placeholder="رمز ۴ رقمی" style="text-align:center;letter-spacing:.6em;font-size:1.3rem">
@@ -66,10 +62,4 @@ function openShareOpen(){
     if(!obj){toast('کد یا رمز درست نیست');return}
     saveMate(obj);closeSheet();toast('اضافه شد');renderSet();
   };
-}
-function showLock(){
-  const l=$('#lock');l.hidden=false;
-  l.innerHTML=`<div class="wl"><div class="card"><div class="badge">${ic('lock',30)}</div><h2>سلام ${S.name}</h2><p class="muted">رمزت رو وارد کن</p><input id="lp" type="password" dir="ltr" inputmode="numeric" maxlength="4" placeholder="••••" style="letter-spacing:.6em"><button class="btn block" id="lo">ورود</button></div></div>`;
-  const go=()=>{if(hash($('#lp').value)===S.pin){l.hidden=true;render()}else{const c=$('#lock .card');c.classList.remove('shake');void c.offsetWidth;c.classList.add('shake');$('#lp').value=''}};
-  $('#lo').onclick=go;$('#lp').addEventListener('keydown',e=>{if(e.key==='Enter')go()});
 }

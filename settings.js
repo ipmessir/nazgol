@@ -2,7 +2,7 @@
 function renderMateRow(){
   const m=loadMate();if(!m)return'';
   const {p}=mateSummary(m);
-  return `<div class="info" style="margin-top:10px"><small>${ic('eye',15)}چرخه‌ی ${m.name||'یه نفر'}</small><b>${PH[p.k]?PH[p.k].t:''}</b></div>
+  return `<button class="info" style="margin-top:10px;width:100%;text-align:right" data-act="openMateCal"><small>${ic('eye',15)}چرخه‌ی ${m.name||'یه نفر'}</small><b>${PH[p.k]?PH[p.k].t:''} · دیدن روی تقویم ${ic('chevL',13)}</b></button>
     <div class="row" style="margin-top:8px"><button class="btn danger" data-act="mateDrop">${ic('trash',16)}حذف این اشتراک</button></div>`;
 }
 function renderSet(){
@@ -26,8 +26,8 @@ function renderSet(){
     <div class="row"><button class="btn ghost" data-act="shareMake">${ic('share',17)}ساخت کد برای یه نفر</button><button class="btn ghost" data-act="shareOpen">${ic('eye',17)}دیدن کدی که برام فرستادن</button></div>
     ${renderMateRow()}</div>
   <div class="card"><h3>${ic('shield',18)}حریم خصوصی</h3>
-    <p class="muted small">همه اطلاعات فقط توی همین مرورگر ذخیره می‌شه و هیچ‌جا ارسال نمی‌شه. قفل زیر یه پوشش ساده‌ست، رمزنگاری نیست.</p>
-    <div class="row"><button class="btn ghost" data-act="setPin">${ic('lock',17)}${S.pin?'تغییر قفل':'قفل ۴ رقمی'}</button>${S.pin?'<button class="btn ghost" data-act="rmPin">برداشتن قفل</button>':''}</div></div>
+    <p class="muted small">همه اطلاعات فقط توی همین مرورگر ذخیره می‌شه و هیچ‌جا ارسال نمی‌شه.</p>
+</div>
   <div class="card"><h3>${ic('save',18)}پشتیبان</h3>
     <div class="row"><button class="btn ghost" data-act="export">${ic('down',17)}گرفتن فایل</button><button class="btn ghost" data-act="import">${ic('up',17)}بازگردانی</button></div>
     <input type="file" id="imp" accept="application/json" hidden>
